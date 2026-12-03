@@ -13,6 +13,13 @@ class Field
 
     protected $fieldId;
 
+    /**
+     * Everything set through the fluent setters (`->rules()`, `->divClass()`, ...) or
+     * assigned to an undeclared property. Kept here instead of in dynamic properties,
+     * which PHP deprecates.
+     */
+    protected array $dynamicAttributes = [];
+
     public function render()
     {
         if ($this->conditionalCheck()) {
@@ -35,7 +42,42 @@ class Field
 
     public function __get($name)
     {
-        return $this->{$name} ?? config("livewire-forms.defaults.${name}");
+        if (property_exists($this, $name)) {
+            return $this->{$name} ?? config("livewire-forms.defaults.{$name}");
+        }
+
+        return $this->dynamicAttributes[$name] ?? config("livewire-forms.defaults.{$name}");
+    }
+
+    public function __set($name, $value)
+    {
+        if (property_exists($this, $name)) {
+            $this->{$name} = $value;
+
+            return;
+        }
+
+        $this->dynamicAttributes[$name] = $value;
+    }
+
+    public function __isset($name)
+    {
+        if (property_exists($this, $name)) {
+            return isset($this->{$name});
+        }
+
+        return isset($this->dynamicAttributes[$name]);
+    }
+
+    public function __unset($name)
+    {
+        if (property_exists($this, $name)) {
+            unset($this->{$name});
+
+            return;
+        }
+
+        unset($this->dynamicAttributes[$name]);
     }
 
     public function __call($name, $value)
