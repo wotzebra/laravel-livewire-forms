@@ -46,6 +46,12 @@ Optionally, you can publish the views using
 php artisan vendor:publish --tag="laravel-livewire-forms-views"
 ```
 
+The select placeholder and the success message ship in English, Dutch and French. An app translation for `form.select an option` or `form.success message` (in `lang/{locale}/form.php` or a translatable string) takes precedence. To change the package texts themselves, publish them using
+
+```bash
+php artisan vendor:publish --tag="laravel-livewire-forms-translations"
+```
+
 ## Usage
 
 ```blade
