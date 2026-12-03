@@ -26,3 +26,21 @@ if (! function_exists('getCountryCode')) {
             ->get($name);
     }
 }
+
+if (! function_exists('livewireFormsTrans')) {
+    /**
+     * The app's own `form.{key}` translation when it has one, otherwise the text this
+     * package ships in `livewire-forms::form.{key}`.
+     */
+    function livewireFormsTrans(string $key, array $replace = [], ?string $locale = null): string
+    {
+        $appKey = "form.{$key}";
+        $line = __($appKey, $replace, $locale);
+
+        if (is_string($line) && $line !== '' && $line !== $appKey) {
+            return $line;
+        }
+
+        return __("livewire-forms::form.{$key}", $replace, $locale);
+    }
+}

@@ -66,7 +66,7 @@ test('form controller will upload files', function () {
         ->set('files.image', UploadedFile::fake()->image('image.jpg'))
         ->assertHasNoErrors('files.image')
         ->call('submit')
-        ->assertSee('form.success message');
+        ->assertSee('Thank you, your form has been sent.');
 });
 
 test('form controller will flash', function () {
@@ -89,7 +89,7 @@ test('form controller can upload multiple files in a form with steps', function 
         ])
         ->assertHasNoErrors('files.image')
         ->call('submit')
-        ->assertSee('form.success message');
+        ->assertSee('Thank you, your form has been sent.');
 });
 
 test('form controller can upload multiple files in a form for a specific step', function () {
@@ -136,7 +136,7 @@ test('form controller will create model', function () {
         ->set('fields.type', 'image')
         ->set('fields.size', 50)
         ->call('submit')
-        ->assertSee('form.success message');
+        ->assertSee('Thank you, your form has been sent.');
 
     $this->assertDatabaseHas('attachments', [
         'extension' => 'jpg',
