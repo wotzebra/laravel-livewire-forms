@@ -189,7 +189,7 @@ Displays a success message by flashing the session.
 ```php
 public function successMessage()
 {
-    session()->flash('message', __('form.success message'));
+    session()->flash('message', livewireFormsTrans('success message'));
 }
 ```
 

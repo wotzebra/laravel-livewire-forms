@@ -9,6 +9,7 @@ class LivewireFormsServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->loadViews();
+        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'livewire-forms');
         $this->mergeConfigFrom(
             __DIR__.'/../config/livewire-forms.php',
             'livewire-forms'
@@ -27,6 +28,11 @@ class LivewireFormsServiceProvider extends ServiceProvider
         $this->publishes(
             [__DIR__.'/../resources/views' => resource_path('views/vendor/livewire-forms')],
             'laravel-livewire-forms-views'
+        );
+
+        $this->publishes(
+            [__DIR__.'/../resources/lang' => lang_path('vendor/livewire-forms')],
+            'laravel-livewire-forms-translations'
         );
 
         $this->publishes([

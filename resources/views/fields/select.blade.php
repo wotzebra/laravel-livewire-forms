@@ -15,7 +15,7 @@
             'is-invalid' => $errors->has('fields.' . $field->getName()),
         ])
     >
-        <option value="">{{ __('form.select an option') }}</option>
+        <option value="">{{ livewireFormsTrans('select an option') }}</option>
         @foreach ($field->options as $key => $value)
             <option value="{{ $field->useValueAsKeys ? $value : $key }}">
                 {{ $value }}
