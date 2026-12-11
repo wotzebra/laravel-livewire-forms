@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+-   Only accept Livewire uploads for the file fields a form defines, and only store those files on submit. Before, every form accepted uploads to any `files.*` key and stored them on the public disk with their original extension.
+
 ## [v3.1.0] - 2022-09-26
 
 ### Added

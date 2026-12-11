@@ -18,7 +18,10 @@ class FormController extends Component
     use HandleFiles;
     use HandleSteps;
     use HandleSubmit;
-    use WithFileUploads;
+    use WithFileUploads {
+        startUpload as protected livewireStartUpload;
+        finishUpload as protected livewireFinishUpload;
+    }
 
     public $formClass;
     public $modelClass;
@@ -33,6 +36,20 @@ class FormController extends Component
 
     protected $form = null;
     protected $fieldStack = [];
+
+    public function startUpload($name, $fileInfo, $isMultiple)
+    {
+        abort_unless($this->acceptsUploadFor($name), 403);
+
+        return $this->livewireStartUpload($name, $fileInfo, $isMultiple);
+    }
+
+    public function finishUpload($name, $tmpPath, $isMultiple)
+    {
+        abort_unless($this->acceptsUploadFor($name), 403);
+
+        return $this->livewireFinishUpload($name, $tmpPath, $isMultiple);
+    }
 
     public function hydrate()
     {
