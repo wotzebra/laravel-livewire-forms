@@ -7,5 +7,5 @@ use Codedor\Media\Models\Attachment;
 
 class TestFormController extends FormController
 {
-    public $modelClass = Attachment::class;
+    public string $modelClass = Attachment::class;
 }
