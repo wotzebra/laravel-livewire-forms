@@ -3,7 +3,6 @@
 namespace Codedor\LivewireForms;
 
 use Codedor\LivewireForms\Fields\Field;
-use Codedor\LivewireForms\Traits;
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\View;
@@ -16,7 +15,10 @@ class FormController extends Component
     use Traits\HandleFiles;
     use Traits\HandleSteps;
     use Traits\HandleSubmit;
-    use WithFileUploads;
+    use WithFileUploads {
+        _startUpload as protected livewireStartUpload;
+        _finishUpload as protected livewireFinishUpload;
+    }
 
     public string $formClass;
     public string $modelClass;
@@ -31,6 +33,20 @@ class FormController extends Component
     protected array $messages = [];
     protected null | Form $form = null;
     protected array $fieldStack = [];
+
+    public function _startUpload($name, $fileInfo, $isMultiple)
+    {
+        abort_unless($this->acceptsUploadFor($name), 403);
+
+        return $this->livewireStartUpload($name, $fileInfo, $isMultiple);
+    }
+
+    public function _finishUpload($name, $tmpPath, $isMultiple, $append = false)
+    {
+        abort_unless($this->acceptsUploadFor($name), 403);
+
+        return $this->livewireFinishUpload($name, $tmpPath, $isMultiple, $append);
+    }
 
     public function hydrate()
     {
